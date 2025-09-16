@@ -62,7 +62,7 @@ const PrepHub = () => {
       Our admission experts can review your materials and provide 1-on-1 guidance
     </p>
     <button className="px-8 py-3 bg-white text-blue-600 rounded-lg font-semibold 
-        hover:bg-gray-100 transition-all duration-300 hover:scale-105
+        hover:bg-gray-100 transition-all duration-300 hover:rotate-5 
         shadow-md hover:shadow-lg">
       Connect With an Advisor
     </button>

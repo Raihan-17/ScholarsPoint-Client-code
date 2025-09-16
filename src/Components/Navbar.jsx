@@ -31,7 +31,10 @@ const Navbar = () => {
   ];
 
   return (
-    <div className='bg-blue-50 shadow-xl sticky top-0 z-50'>
+
+
+    <div className='sticky top-0 z-50 backdrop-blur-md bg-white/30 border-b border-white/30 shadow-md'>
+
       <div className="navbar w-11/12 mx-auto py-3 flex justify-between items-center">
         {/* Logo and Hamburger */}
         <div className="flex items-center gap-4">

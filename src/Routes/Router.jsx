@@ -7,13 +7,12 @@ import Login from "../Components/Login";
 import Register from "../Components/Register";
 import PrivateRoute from "../provider/PrivateRoute";
 import Profile from "../Components/Profile";
-// import FindTutor from "../Components/FindTutor";
-// import AddTutorial from "../Components/AddTutorial";
-// import MyTutorials from "../Components/MyTutorials";
-// import MybookedTutors from "../Components/MybookedTutors";
-// import Tutordetail from "../Components/Tutordetail";
-// import LearnFree from "../Components/LearnFree";
-// import HowItWorks from "../Components/HowItWorks";
+import DashboardLayout from "../layouts/DashboardLayout";
+import DashboardHome from "../Components/Dashboard/DashboardHome";
+import AddScholarship from "../Components/Dashboard/AddScholarship";
+import MyScholarships from "../Components/Dashboard/MyScholarships";
+import AppliedScholarships from "../Components/Dashboard/AppliedScholarships";
+
 
 
 const Router =createBrowserRouter([
@@ -26,50 +25,38 @@ const Router =createBrowserRouter([
         path:"/",
         element:<Home></Home>
       },
-    //   {
-    //     path:"/learn-free",
-    //     element:<LearnFree></LearnFree>
-    //   },
-    //   {
-    //     path:"/how-it-works",
-    //     element:<HowItWorks></HowItWorks>
-    //   },
-    //     {
-    //     path: "/addTutorial",
-    //      element: (
-    //       <PrivateRoute>
-    //          <AddTutorial></AddTutorial>
-    //       </PrivateRoute>
-    //     )       
-    //   },
-    //    {
-    //     path: "/myTutorials",
-    //      element: (
-    //       <PrivateRoute>
-    //          <MyTutorials></MyTutorials>
-    //       </PrivateRoute>
-    //     )       
-    //   },
-    //   {
-    //     path: "/my-booked-Tutors",
-    //      element: (
-    //       <PrivateRoute>
-    //          <MybookedTutors></MybookedTutors>
-    //       </PrivateRoute>
-    //     )       
-    //   },
-    //   {
-    //     path: "/tutor/:id",
-    //      element: (
-    //       <PrivateRoute>
-    //          <Tutordetail></Tutordetail>
-    //       </PrivateRoute>
-    //     )       
-    //   },
 
     ]
 
     },
+
+
+    {
+  path: "/dashboard",
+  element: (
+    <PrivateRoute>
+      <DashboardLayout />
+    </PrivateRoute>
+  ),
+  children: [
+    {
+      index: true,
+      element: <DashboardHome />,
+    },
+    {
+      path: "add-scholarship",
+      element: <AddScholarship />,
+    },
+    {
+      path: "my-scholarships",
+      element: <MyScholarships />,
+    },
+    {
+      path: "applied",
+      element: <AppliedScholarships />,
+    },
+  ],
+},
 
 
    {
