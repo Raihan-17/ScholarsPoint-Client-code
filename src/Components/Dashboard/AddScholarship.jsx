@@ -15,7 +15,7 @@ const AddScholarship = () => {
     try {
       setLoading(true);
 
-      // 1. Upload image to imgbb
+      // ✅ 1. Upload image to imgbb
       const formData = new FormData();
       formData.append("image", data.image[0]);
       const imgRes = await axios.post(
@@ -24,7 +24,7 @@ const AddScholarship = () => {
       );
       const imageUrl = imgRes.data.data.display_url;
 
-      // 2. Build scholarship object
+      // ✅ 2. Build scholarship object
       const scholarshipData = {
         scholarshipName: data.scholarshipName,
         universityName: data.universityName,
@@ -40,22 +40,22 @@ const AddScholarship = () => {
         serviceCharge: parseFloat(data.serviceCharge),
         deadline: data.deadline,
         postDate: new Date().toISOString(),
-        postedBy: user?.email,
+        postedBy: user?.email || "anonymous",
       };
 
-      // 3. Send to backend
+      // ✅ 3. Send to backend
       const res = await axios.post(
         `${import.meta.env.VITE_API_URL}/scholarships`,
         scholarshipData
       );
 
       if (res.data.insertedId) {
-        Swal.fire("Success!", "Scholarship added successfully!", "success");
+        Swal.fire("✅ Success!", "Scholarship added successfully!", "success");
         reset();
       }
     } catch (error) {
       console.error(error);
-      Swal.fire("Error", "Failed to add scholarship!", "error");
+      Swal.fire("❌ Error", "Failed to add scholarship!", "error");
     } finally {
       setLoading(false);
     }
@@ -67,7 +67,10 @@ const AddScholarship = () => {
         Add New Scholarship
       </h2>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="grid grid-cols-1 md:grid-cols-2 gap-6"
+      >
         {/* Scholarship Name */}
         <input
           type="text"
