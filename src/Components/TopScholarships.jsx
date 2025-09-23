@@ -1,6 +1,7 @@
+// src/Components/Home/TopScholarships.jsx
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 
 const TopScholarships = () => {
   const [scholarships, setScholarships] = useState([]);
@@ -29,7 +30,7 @@ const TopScholarships = () => {
         {scholarships.map((scholarship) => (
           <div
             key={scholarship._id}
-            className="bg-white shadow-md rounded-xl p-5 border hover:shadow-xl transition"
+            className="bg-white shadow-md rounded-xl p-5 border hover:shadow-xl transition flex flex-col"
           >
             <img
               src={scholarship.universityImage}
@@ -43,13 +44,26 @@ const TopScholarships = () => {
             <p className="text-sm text-gray-500 mb-2">
               {scholarship.city}, {scholarship.country}
             </p>
-            <p className="text-sm">
-              <span className="font-bold">Application Fees:</span> $
-              {scholarship.applicationFees}
+            <p className="text-sm mb-4">
+              <span className="font-bold">Application Fees:</span> ${scholarship.applicationFees}
             </p>
-            <p className="text-sm">
-              <span className="font-bold">Deadline:</span> {scholarship.deadline}
-            </p>
+
+            <div className="mt-auto flex items-center justify-between gap-2">
+              <button
+                onClick={() => navigate("/scholarships")}
+                className="px-3 py-2 bg-gray-100 rounded text-sm"
+              >
+                More
+              </button>
+
+              {/* View Details button */}
+              <Link
+                to={`/scholarships/${scholarship._id}`}
+                className="px-3 py-2 bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded text-sm"
+              >
+                View Details
+              </Link>
+            </div>
           </div>
         ))}
       </div>

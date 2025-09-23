@@ -13,6 +13,7 @@ import AddScholarship from "../Components/Dashboard/AddScholarship";
 import MyScholarships from "../Components/Dashboard/MyScholarships";
 import AppliedScholarships from "../Components/Dashboard/AppliedScholarships";
 import AllScholarships from "../Components/AllScholarships";
+import ScholarshipDetails from "../Components/ScholarshipDetails";
 
 
 
@@ -29,6 +30,10 @@ const Router =createBrowserRouter([
       {
         path: "/scholarships",
         element: <AllScholarships />
+      },
+      {
+        path: "/scholarships/:id",
+        element: <ScholarshipDetails />
       }
 
     ]
