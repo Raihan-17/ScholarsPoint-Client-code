@@ -30,7 +30,11 @@ const Router =createBrowserRouter([
       },
       {
         path: "/scholarships",
-        element: <AllScholarships />
+        element: (
+          <PrivateRoute>
+            <AllScholarships />
+          </PrivateRoute>
+        )
       },
       {
         path: "/scholarships/:id",

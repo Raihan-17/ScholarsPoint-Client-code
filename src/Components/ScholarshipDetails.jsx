@@ -13,6 +13,17 @@ const ScholarshipDetails = () => {
   const [scholarship, setScholarship] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
+    const [alreadyApplied, setAlreadyApplied] = useState(false);
+
+  useEffect(() => {
+    if (user) {
+      axios
+        .get(`${import.meta.env.VITE_API_URL}/applied-check?scholarshipId=${id}&email=${user.email}`)
+        .then(res => setAlreadyApplied(res.data.applied))
+        .catch(() => setAlreadyApplied(false));
+    }
+  }, [user, id]);
+
 
   useEffect(() => {
     const fetchDetail = async () => {
@@ -78,7 +89,16 @@ const ScholarshipDetails = () => {
             </div>
 
             <div className="mt-6 flex gap-3">
-              <button onClick={handleApply} className="px-4 py-2 bg-gradient-to-r from-green-500 to-green-700 text-white rounded">Apply Scholarship</button>
+
+              <button  onClick={handleApply}
+  disabled={alreadyApplied}
+   className={`px-4 py-2 rounded text-white ${
+     alreadyApplied ? "bg-gray-400 cursor-not-allowed" : "bg-gradient-to-r from-green-500 to-green-700"
+   }`}
+ >
+   {alreadyApplied ? "Already Applied" : "Apply Scholarship"}
+ </button>
+
               <button onClick={() => navigate(-1)} className="px-4 py-2 bg-gray-100 rounded">Back</button>
             </div>
           </div>

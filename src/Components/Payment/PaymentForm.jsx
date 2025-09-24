@@ -5,6 +5,7 @@ import axios from "axios";
 // import { AuthContext } from "../provider/AuthProvider";
 import { useLocation, useNavigate } from "react-router";
 import toast from "react-hot-toast";
+import Swal from "sweetalert2";
 import { AuthContext } from "../../provider/AuthProvider";
 
 const PaymentForm = () => {
@@ -16,6 +17,7 @@ const PaymentForm = () => {
 
   const scholarship = location.state; // comes from ScholarshipDetails
   const [processing, setProcessing] = useState(false);
+  const [applied, setApplied] = useState(false);
 
   const [formData, setFormData] = useState({
     phone: "",
@@ -82,9 +84,16 @@ const PaymentForm = () => {
         };
 
         await axios.post(`${import.meta.env.VITE_API_URL}/apply-scholarship`, application);
+        setApplied(true);
 
-        toast.success("🎉 Application submitted successfully!");
-        navigate("/"); // redirect anywhere
+         Swal.fire({
+         title: "Success!",
+         text: "Your application has been submitted successfully.",
+         icon: "success",
+         confirmButtonText: "OK",
+       }).then(() => {
+         navigate("/"); // redirect after closing alert
+       });
       }
     } catch (err) {
       toast.error("Something went wrong with payment.");
@@ -100,7 +109,30 @@ const PaymentForm = () => {
 
       {/* Form Fields */}
       <input type="text" name="phone" placeholder="Phone Number" onChange={handleChange} className="border p-2 mb-3 w-full" required />
-      <input type="text" name="photo" placeholder="Photo URL" onChange={handleChange} className="border p-2 mb-3 w-full" required />
+       <input
+       type="file"
+       name="photo"
+       accept="image/*"
+       onChange={async (e) => {
+         const file = e.target.files[0];
+         if (!file) return;
+         const formDataImg = new FormData();
+         formDataImg.append("image", file);
+         try {
+           const res = await fetch(
+             `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMGBB_KEY}`,
+             { method: "POST", body: formDataImg }
+           );
+           const data = await res.json();
+           setFormData((prev) => ({ ...prev, photo: data.data.display_url }));
+           toast.success("Photo uploaded successfully!");
+         } catch (err) {
+           toast.error("Photo upload failed");
+         }
+       }}
+       className="border p-2 mb-3 w-full"
+       required
+     />
       <input type="text" name="address" placeholder="Address" onChange={handleChange} className="border p-2 mb-3 w-full" required />
 
       <select name="gender" onChange={handleChange} className="border p-2 mb-3 w-full" required>
@@ -131,9 +163,15 @@ const PaymentForm = () => {
         <CardElement />
       </div>
 
-      <button type="submit" disabled={!stripe || processing} className="bg-blue-600 text-white px-4 py-2 rounded">
-        {processing ? "Processing..." : `Pay $${scholarship.applicationFees} & Apply`}
-      </button>
+      <button
+   type="submit"
+   disabled={!stripe || processing || applied}
+   className={`px-4 py-2 rounded text-white ${
+     applied ? "bg-gray-400 cursor-not-allowed" : "bg-blue-600"
+   }`}
+ >
+   {applied ? "Applied" : processing ? "Processing..." : `Pay $${scholarship.applicationFees} & Apply`}
+ </button>
     </form>
   );
 };
