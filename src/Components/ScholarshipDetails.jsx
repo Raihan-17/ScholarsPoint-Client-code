@@ -44,7 +44,16 @@ const ScholarshipDetails = () => {
       navigate("/auth/login", { state: `/scholarships/${id}` });
       return;
     }
-    navigate(`/scholarships/${id}/apply`);
+       navigate(`/payment/${id}`, {
+     state: {
+       scholarshipId: scholarship._id,
+       scholarshipName: scholarship.scholarshipName,
+       universityName: scholarship.universityName,
+       applicationFees: scholarship.applicationFees, // in dollars
+       scholarshipCategory: scholarship.scholarshipCategory,
+       subjectCategory: scholarship.subjectCategory,
+     },
+   });
   };
 
   return (

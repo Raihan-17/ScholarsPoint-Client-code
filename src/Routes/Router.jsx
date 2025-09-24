@@ -14,6 +14,7 @@ import MyScholarships from "../Components/Dashboard/MyScholarships";
 import AppliedScholarships from "../Components/Dashboard/AppliedScholarships";
 import AllScholarships from "../Components/AllScholarships";
 import ScholarshipDetails from "../Components/ScholarshipDetails";
+import Payment from "../Components/Payment/Payment";
 
 
 
@@ -33,8 +34,21 @@ const Router =createBrowserRouter([
       },
       {
         path: "/scholarships/:id",
-        element: <ScholarshipDetails />
-      }
+        element: (
+          <PrivateRoute>
+            <ScholarshipDetails />
+          </PrivateRoute>
+        )
+      },
+      {
+  path: "/payment/:id",   // id = scholarship id
+  element: (
+    <PrivateRoute>
+      <Payment />
+    </PrivateRoute>
+  )
+},
+
 
     ]
 
