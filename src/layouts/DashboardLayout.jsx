@@ -8,6 +8,7 @@ import {
   FaUserGraduate,
   FaBars,
   FaTimes,
+  FaStar,
 } from "react-icons/fa";
 
 const DashboardLayout = () => {
@@ -47,6 +48,61 @@ const DashboardLayout = () => {
             }
           >
             <FaHome /> Home
+          </NavLink>
+
+          <NavLink
+            to="/dashboard/myprofile"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                isActive ? "bg-blue-700" : "hover:bg-blue-800"
+              }`
+            }
+          >
+             My Profile
+          </NavLink>
+
+          <NavLink
+            to="/dashboard/my-applications"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                isActive ? "bg-blue-700" : "hover:bg-blue-800"
+              }`
+            }
+          >
+             My Applications
+          </NavLink>
+
+          <NavLink
+            to="/dashboard/my-reviews"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                isActive ? "bg-blue-700" : "hover:bg-blue-800"
+              }`
+            }
+          >
+            <FaStar /> My Reviews
+          </NavLink>
+
+             <NavLink
+            to="/dashboard/manage-scholarships"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                isActive ? "bg-blue-700" : "hover:bg-blue-800"
+              }`
+            }
+          >
+            <FaStar /> Manage Scholarships
+          </NavLink>
+
+           <NavLink
+            to="/dashboard/all-reviews"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                isActive ? "bg-blue-700" : "hover:bg-blue-800"
+              }`
+            }
+          >
+            <FaStar /> All Reviews
           </NavLink>
 
           <NavLink

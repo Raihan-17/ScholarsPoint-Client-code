@@ -15,6 +15,11 @@ import AppliedScholarships from "../Components/Dashboard/AppliedScholarships";
 import AllScholarships from "../Components/AllScholarships";
 import ScholarshipDetails from "../Components/ScholarshipDetails";
 import Payment from "../Components/Payment/Payment";
+import MyProfile from "../Components/Dashboard/MyProfile";
+import MyApplications from "../Components/Dashboard/MyApplications";
+import MyReviews from "../Components/Dashboard/MyReviews";
+import ManageScholarships from "../Components/Dashboard/ManageScholarships";
+import AllReviews from "../Components/Dashboard/AllReviews";
 
 
 
@@ -83,7 +88,20 @@ const Router =createBrowserRouter([
       path: "applied",
       element: <AppliedScholarships />,
     },
+     { path: "myprofile",
+       element: <MyProfile /> },
+
+    { path: "my-applications",
+       element: <MyApplications /> },
+    { path: "my-reviews",
+       element: <MyReviews /> },
+
+       { path: "manage-scholarships",
+       element: <ManageScholarships /> },
+       { path: "all-reviews",
+       element: <AllReviews /> },
   ],
+
 },
 
 

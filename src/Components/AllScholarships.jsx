@@ -13,15 +13,15 @@ const AllScholarships = () => {
   const itemsPerPage = 6; // 👈 Show 6 scholarships per page
 
   useEffect(() => {
-    const fetchScholarships = async () => {
-      try {
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/scholarships`);
-        setScholarships(res.data);
-        setFiltered(res.data); // initially show all
-      } catch (error) {
-        console.error("Error fetching scholarships:", error);
-      }
-    };
+const fetchScholarships = async () => {
+  try {
+    const res = await axios.get(`${import.meta.env.VITE_API_URL}/scholarships`);
+    setFiltered(res.data.scholarships || []); // ✅ ensure it's always an array
+  } catch (err) {
+    console.error(err);
+    setFiltered([]); // fallback to empty array
+  }
+};
 
     fetchScholarships();
   }, []);
@@ -46,9 +46,11 @@ const AllScholarships = () => {
   };
 
   // --- Pagination Logic ---
-  const totalPages = Math.ceil(filtered.length / itemsPerPage);
-  const startIndex = (currentPage - 1) * itemsPerPage;
-  const currentItems = filtered.slice(startIndex, startIndex + itemsPerPage);
+const safeFiltered = Array.isArray(filtered) ? filtered : [];
+const totalPages = Math.ceil(safeFiltered.length / itemsPerPage);
+const startIndex = (currentPage - 1) * itemsPerPage;
+const currentItems = safeFiltered.slice(startIndex, startIndex + itemsPerPage);
+
 
   return (
     <div className="py-12 max-w-6xl mx-auto px-4">
