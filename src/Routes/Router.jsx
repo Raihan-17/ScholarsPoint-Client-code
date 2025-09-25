@@ -20,6 +20,7 @@ import MyApplications from "../Components/Dashboard/MyApplications";
 import MyReviews from "../Components/Dashboard/MyReviews";
 import ManageScholarships from "../Components/Dashboard/ManageScholarships";
 import AllReviews from "../Components/Dashboard/AllReviews";
+import AllApplications from "../Components/Dashboard/AllApplications";
 
 
 
@@ -100,6 +101,8 @@ const Router =createBrowserRouter([
        element: <ManageScholarships /> },
        { path: "all-reviews",
        element: <AllReviews /> },
+        { path: "all-applications",
+       element: <AllApplications /> },
   ],
 
 },

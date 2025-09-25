@@ -106,6 +106,17 @@ const DashboardLayout = () => {
           </NavLink>
 
           <NavLink
+            to="/dashboard/all-applications"
+            className={({ isActive }) =>
+              `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                isActive ? "bg-blue-700" : "hover:bg-blue-800"
+              }`
+            }
+          >
+            <FaStar /> All Applications
+          </NavLink>
+
+          <NavLink
             to="/dashboard/add-scholarship"
             className={({ isActive }) =>
               `flex items-center gap-2 px-4 py-2 rounded-lg ${

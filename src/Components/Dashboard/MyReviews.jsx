@@ -9,7 +9,7 @@ const MyReviews = () => {
   const fetchReviews = async () => {
     if (!user?.email) return;
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/reviews?email=${user.email}`);
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/reviews/user?email=${user.email}`);
       setReviews(res.data);
     } catch (err) {
       console.error(err);

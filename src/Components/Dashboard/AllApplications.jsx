@@ -1,0 +1,184 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
+import Swal from "sweetalert2";
+
+export default function AllApplications() {
+  const [applications, setApplications] = useState([]);
+  const [selected, setSelected] = useState(null); // for details modal
+  const [feedbackTarget, setFeedbackTarget] = useState(null);
+  const [feedback, setFeedback] = useState("");
+
+  // ✅ Fetch all applications
+  const fetchApplications = async () => {
+    try {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/applied`);
+      setApplications(res.data);
+    } catch (err) {
+      console.error("Fetch error:", err);
+    }
+  };
+
+  useEffect(() => {
+    fetchApplications();
+  }, []);
+
+  // ✅ Handle cancel
+  const handleCancel = async (id) => {
+    const confirm = await Swal.fire({
+      title: "Cancel Application?",
+      text: "This action cannot be undone",
+      icon: "warning",
+      showCancelButton: true,
+    });
+    if (!confirm.isConfirmed) return;
+
+    try {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/applications/${id}`);
+      Swal.fire("Canceled", "Application has been canceled", "success");
+      fetchApplications();
+    } catch (err) {
+      Swal.fire("Error", "Failed to cancel application", "error");
+    }
+  };
+
+  // ✅ Handle feedback submit
+  const submitFeedback = async () => {
+    if (!feedbackTarget) return;
+    try {
+      await axios.patch(`${import.meta.env.VITE_API_URL}/applications/${feedbackTarget._id}`, {
+        feedback,
+      });
+      Swal.fire("Success", "Feedback submitted", "success");
+      setFeedback("");
+      setFeedbackTarget(null);
+      fetchApplications();
+    } catch (err) {
+      Swal.fire("Error", "Failed to submit feedback", "error");
+    }
+  };
+
+  return (
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">All Applied Scholarships</h1>
+
+      <div className="overflow-x-auto">
+        <table className="table w-full border">
+          <thead>
+            <tr className="bg-gray-100">
+              <th>Scholarship</th>
+              <th>University</th>
+              <th>Applicant</th>
+              <th>Status</th>
+              <th>Applied At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {applications.map((app) => (
+              <tr key={app._id}>
+                <td>{app.scholarshipName}</td>
+                <td>{app.universityName}</td>
+                <td>{app.userName}</td>
+                <td>
+                  <span
+                    className={`px-2 py-1 rounded text-white ${
+                      app.status === "pending"
+                        ? "bg-yellow-500"
+                        : app.status === "processing"
+                        ? "bg-blue-500"
+                        : app.status === "completed"
+                        ? "bg-green-600"
+                        : "bg-red-600"
+                    }`}
+                  >
+                    {app.status}
+                  </span>
+                </td>
+                <td>{new Date(app.appliedAt).toLocaleDateString()}</td>
+                <td className="flex gap-2">
+                  <button
+                    className="px-2 py-1 bg-indigo-500 text-white rounded"
+                    onClick={() => setSelected(app)}
+                  >
+                    Details
+                  </button>
+                  <button
+                    className="px-2 py-1 bg-yellow-500 text-white rounded"
+                    onClick={() => setFeedbackTarget(app)}
+                  >
+                    Feedback
+                  </button>
+                  <button
+                    className="px-2 py-1 bg-red-500 text-white rounded"
+                    onClick={() => handleCancel(app._id)}
+                  >
+                    Cancel
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Details Modal */}
+      {selected && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
+          <div className="bg-white rounded p-6 w-96">
+            <h2 className="text-xl font-bold mb-4">Application Details</h2>
+            <p>
+              <strong>University:</strong> {selected.universityName}
+            </p>
+            <p>
+              <strong>Degree:</strong> {selected.formData?.degree}
+            </p>
+            <p>
+              <strong>Category:</strong> {selected.scholarshipCategory}
+            </p>
+            <p>
+              <strong>Applicant:</strong> {selected.userName}
+            </p>
+            <p>
+              <strong>Email:</strong> {selected.userEmail}
+            </p>
+            <button
+              className="mt-4 px-4 py-2 bg-gray-500 text-white rounded"
+              onClick={() => setSelected(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Feedback Modal */}
+      {feedbackTarget && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center">
+          <div className="bg-white rounded p-6 w-96">
+            <h2 className="text-xl font-bold mb-4">Give Feedback</h2>
+            <textarea
+              value={feedback}
+              onChange={(e) => setFeedback(e.target.value)}
+              className="w-full border p-2 rounded mb-4"
+              placeholder="Enter feedback..."
+            />
+            <div className="flex gap-2">
+              <button
+                className="px-4 py-2 bg-blue-600 text-white rounded"
+                onClick={submitFeedback}
+              >
+                Submit
+              </button>
+              <button
+                className="px-4 py-2 bg-gray-500 text-white rounded"
+                onClick={() => setFeedbackTarget(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
