@@ -91,7 +91,7 @@ const DashboardLayout = () => {
               }`
             }
           >
-            <FaStar /> Manage Scholarships
+             Manage Scholarships
           </NavLink>
 
            <NavLink
@@ -113,7 +113,7 @@ const DashboardLayout = () => {
               }`
             }
           >
-            <FaStar /> All Applications
+             All Applications
           </NavLink>
 
           <NavLink
@@ -127,27 +127,20 @@ const DashboardLayout = () => {
             <FaPlusCircle /> Add Scholarship
           </NavLink>
 
-          <NavLink
-            to="/dashboard/my-scholarships"
+             <NavLink
+            to="/dashboard/manage-users"
             className={({ isActive }) =>
               `flex items-center gap-2 px-4 py-2 rounded-lg ${
                 isActive ? "bg-blue-700" : "hover:bg-blue-800"
               }`
             }
           >
-            <FaList /> My Scholarships
+            Manage Users
           </NavLink>
 
-          <NavLink
-            to="/dashboard/applied"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-            <FaUserGraduate /> Applied Scholarships
-          </NavLink>
+         
+
+          
         </nav>
       </aside>
 

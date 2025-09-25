@@ -10,8 +10,8 @@ import Profile from "../Components/Profile";
 import DashboardLayout from "../layouts/DashboardLayout";
 import DashboardHome from "../Components/Dashboard/DashboardHome";
 import AddScholarship from "../Components/Dashboard/AddScholarship";
-import MyScholarships from "../Components/Dashboard/MyScholarships";
-import AppliedScholarships from "../Components/Dashboard/AppliedScholarships";
+// import MyScholarships from "../Components/Dashboard/MyScholarships";
+// import AppliedScholarships from "../Components/Dashboard/AppliedScholarships";
 import AllScholarships from "../Components/AllScholarships";
 import ScholarshipDetails from "../Components/ScholarshipDetails";
 import Payment from "../Components/Payment/Payment";
@@ -21,6 +21,7 @@ import MyReviews from "../Components/Dashboard/MyReviews";
 import ManageScholarships from "../Components/Dashboard/ManageScholarships";
 import AllReviews from "../Components/Dashboard/AllReviews";
 import AllApplications from "../Components/Dashboard/AllApplications";
+import ManageUsers from "../Components/Dashboard/ManageUsers";
 
 
 
@@ -81,14 +82,8 @@ const Router =createBrowserRouter([
       path: "add-scholarship",
       element: <AddScholarship />,
     },
-    {
-      path: "my-scholarships",
-      element: <MyScholarships />,
-    },
-    {
-      path: "applied",
-      element: <AppliedScholarships />,
-    },
+   
+    
      { path: "myprofile",
        element: <MyProfile /> },
 
@@ -103,10 +98,11 @@ const Router =createBrowserRouter([
        element: <AllReviews /> },
         { path: "all-applications",
        element: <AllApplications /> },
+        { path: "manage-users",
+       element: <ManageUsers /> },
   ],
 
 },
-
 
    {
     path: "/auth",

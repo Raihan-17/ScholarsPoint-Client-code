@@ -4,11 +4,11 @@ import Swal from "sweetalert2";
 
 export default function AllApplications() {
   const [applications, setApplications] = useState([]);
-  const [selected, setSelected] = useState(null); // for details modal
+  const [selected, setSelected] = useState(null); // details modal
   const [feedbackTarget, setFeedbackTarget] = useState(null);
   const [feedback, setFeedback] = useState("");
 
-  // ✅ Fetch all applications
+  // ✅ Fetch applications
   const fetchApplications = async () => {
     try {
       const res = await axios.get(`${import.meta.env.VITE_API_URL}/applied`);
@@ -22,7 +22,7 @@ export default function AllApplications() {
     fetchApplications();
   }, []);
 
-  // ✅ Handle cancel
+  // ✅ Cancel application
   const handleCancel = async (id) => {
     const confirm = await Swal.fire({
       title: "Cancel Application?",
@@ -41,7 +41,7 @@ export default function AllApplications() {
     }
   };
 
-  // ✅ Handle feedback submit
+  // ✅ Submit feedback
   const submitFeedback = async () => {
     if (!feedbackTarget) return;
     try {
@@ -54,6 +54,19 @@ export default function AllApplications() {
       fetchApplications();
     } catch (err) {
       Swal.fire("Error", "Failed to submit feedback", "error");
+    }
+  };
+
+  // ✅ Update status
+  const handleStatusChange = async (id, newStatus) => {
+    try {
+      await axios.patch(`${import.meta.env.VITE_API_URL}/applications/${id}`, {
+        status: newStatus,
+      });
+      Swal.fire("Updated!", `Status changed to ${newStatus}`, "success");
+      fetchApplications();
+    } catch (err) {
+      Swal.fire("Error", "Failed to update status", "error");
     }
   };
 
@@ -80,19 +93,16 @@ export default function AllApplications() {
                 <td>{app.universityName}</td>
                 <td>{app.userName}</td>
                 <td>
-                  <span
-                    className={`px-2 py-1 rounded text-white ${
-                      app.status === "pending"
-                        ? "bg-yellow-500"
-                        : app.status === "processing"
-                        ? "bg-blue-500"
-                        : app.status === "completed"
-                        ? "bg-green-600"
-                        : "bg-red-600"
-                    }`}
+                  <select
+                    value={app.status}
+                    onChange={(e) => handleStatusChange(app._id, e.target.value)}
+                    className="border px-2 py-1 rounded"
                   >
-                    {app.status}
-                  </span>
+                    <option value="pending">Pending</option>
+                    <option value="processing">Processing</option>
+                    <option value="completed">Completed</option>
+                    <option value="rejected">Rejected</option>
+                  </select>
                 </td>
                 <td>{new Date(app.appliedAt).toLocaleDateString()}</td>
                 <td className="flex gap-2">
