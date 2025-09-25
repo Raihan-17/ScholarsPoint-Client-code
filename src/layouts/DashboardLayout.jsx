@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Outlet, NavLink } from "react-router";
 import { AuthContext } from "../provider/AuthProvider";
 import {
@@ -9,11 +9,28 @@ import {
   FaBars,
   FaTimes,
   FaStar,
+  FaUsers,
 } from "react-icons/fa";
+import axios from "axios";
 
 const DashboardLayout = () => {
   const { user } = useContext(AuthContext);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [role, setRole] = useState("user"); // default role
+
+  // ✅ Fetch role from backend
+  useEffect(() => {
+    if (user?.email) {
+      axios
+        .get(`${import.meta.env.VITE_API_URL}/users/${user.email}`)
+        .then((res) => {
+          setRole(res.data.role);
+        })
+        .catch((err) => {
+          console.error("Failed to fetch user role:", err);
+        });
+    }
+  }, [user?.email]);
 
   return (
     <div className="flex min-h-screen">
@@ -25,10 +42,7 @@ const DashboardLayout = () => {
         {/* Mobile Sidebar Header */}
         <div className="flex justify-between items-center mb-6 lg:hidden">
           <h2 className="text-2xl font-bold">Dashboard</h2>
-          <button
-            className="text-white"
-            onClick={() => setSidebarOpen(false)}
-          >
+          <button className="text-white" onClick={() => setSidebarOpen(false)}>
             <FaTimes size={24} />
           </button>
         </div>
@@ -39,6 +53,7 @@ const DashboardLayout = () => {
         </h2>
 
         <nav className="flex flex-col gap-3">
+          {/* Common Routes (All users) */}
           <NavLink
             to="/"
             className={({ isActive }) =>
@@ -58,7 +73,7 @@ const DashboardLayout = () => {
               }`
             }
           >
-             My Profile
+            My Profile
           </NavLink>
 
           <NavLink
@@ -69,7 +84,7 @@ const DashboardLayout = () => {
               }`
             }
           >
-             My Applications
+            My Applications
           </NavLink>
 
           <NavLink
@@ -83,64 +98,70 @@ const DashboardLayout = () => {
             <FaStar /> My Reviews
           </NavLink>
 
-             <NavLink
-            to="/dashboard/manage-scholarships"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-             Manage Scholarships
-          </NavLink>
+          {/* Moderator Routes */}
+          {(role === "moderator" || role === "admin") && (
+            <>
+              <NavLink
+                to="/dashboard/manage-scholarships"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                  }`
+                }
+              >
+                Manage Scholarships
+              </NavLink>
 
-           <NavLink
-            to="/dashboard/all-reviews"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-            <FaStar /> All Reviews
-          </NavLink>
+              <NavLink
+                to="/dashboard/all-reviews"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                  }`
+                }
+              >
+                <FaStar /> All Reviews
+              </NavLink>
 
-          <NavLink
-            to="/dashboard/all-applications"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-             All Applications
-          </NavLink>
+              <NavLink
+                to="/dashboard/all-applications"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                  }`
+                }
+              >
+                All Applications
+              </NavLink>
+            </>
+          )}
 
-          <NavLink
-            to="/dashboard/add-scholarship"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-            <FaPlusCircle /> Add Scholarship
-          </NavLink>
+          {/* Admin Only */}
+          {role === "admin" && (
+            <>
+              <NavLink
+                to="/dashboard/add-scholarship"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                  }`
+                }
+              >
+                <FaPlusCircle /> Add Scholarship
+              </NavLink>
 
-             <NavLink
-            to="/dashboard/manage-users"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-            Manage Users
-          </NavLink>
-
-         
-
-          
+              <NavLink
+                to="/dashboard/manage-users"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                  }`
+                }
+              >
+                <FaUsers /> Manage Users
+              </NavLink>
+            </>
+          )}
         </nav>
       </aside>
 
