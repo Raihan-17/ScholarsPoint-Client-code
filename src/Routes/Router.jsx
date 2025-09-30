@@ -21,6 +21,7 @@ import ManageScholarships from "../Components/Dashboard/ManageScholarships";
 import AllReviews from "../Components/Dashboard/AllReviews";
 import AllApplications from "../Components/Dashboard/AllApplications";
 import ManageUsers from "../Components/Dashboard/ManageUsers";
+import AdminAnalytics from "../Components/Dashboard/AdminAnalytics";
 
 const Router = createBrowserRouter([
   {
@@ -112,6 +113,15 @@ const Router = createBrowserRouter([
           </AdminRoute>
         ) 
       },
+       { 
+        path: "analytics", 
+        element: (
+          <AdminRoute>
+            <AdminAnalytics />
+          </AdminRoute>
+        ) 
+      },
+
     ],
   },
   {

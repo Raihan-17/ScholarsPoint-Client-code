@@ -9,6 +9,7 @@ import {
   FaTimes,
   FaStar,
   FaUsers,
+  FaChartBar,
 } from "react-icons/fa";
 import axios from "axios";
 
@@ -72,7 +73,7 @@ const DashboardLayout = () => {
               }`
             }
           >
-            My Profile
+            <FaUsers /> My Profile
           </NavLink>
 
           {/* User-only pages */}
@@ -152,18 +153,32 @@ const DashboardLayout = () => {
           )}
 
           {/* Admin Only */}
-          {role === "admin" && (
-            <NavLink
-              to="/dashboard/manage-users"
-              className={({ isActive }) =>
-                `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                  isActive ? "bg-blue-700" : "hover:bg-blue-800"
-                }`
-              }
-            >
-              <FaUsers /> Manage Users
-            </NavLink>
-          )}
+         {role === "admin" && (
+  <>
+    <NavLink
+      to="/dashboard/manage-users"
+      className={({ isActive }) =>
+        `flex items-center gap-2 px-4 py-2 rounded-lg ${
+          isActive ? "bg-blue-700" : "hover:bg-blue-800"
+        }`
+      }
+    >
+      <FaUsers /> Manage Users
+    </NavLink>
+
+    <NavLink
+      to="/dashboard/analytics"
+      className={({ isActive }) =>
+        `flex items-center gap-2 px-4 py-2 rounded-lg ${
+          isActive ? "bg-blue-700" : "hover:bg-blue-800"
+        }`
+      }
+    >
+      <FaChartBar /> Analytics
+    </NavLink>
+  </>
+)}
+
         </nav>
       </aside>
 
