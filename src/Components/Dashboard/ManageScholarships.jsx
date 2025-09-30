@@ -49,17 +49,39 @@ const fetchScholarships = async () => {
   };
 
 // ✅ Handle edit submit
+// const submitEdit = async () => {
+//   try {
+//     // Ensure numbers are sent correctly
+//     const updatedData = {
+//       ...form,
+//       applicationFees: Number(form.applicationFees),
+//       serviceCharge: Number(form.serviceCharge), // if you have this field
+//     };
+
+//     await axios.patch(
+//       `${import.meta.env.VITE_API_URL}/scholarships/${editing._id}`,
+//       updatedData
+//     );
+
+//     Swal.fire("Updated!", "Scholarship updated successfully.", "success");
+//     setEditing(null);
+//     fetchScholarships();
+//   } catch (err) {
+//     console.error("Update error:", err.response?.data || err.message);
+//     Swal.fire("Error", "Failed to update scholarship", "error");
+//   }
+// };
 const submitEdit = async () => {
   try {
-    // Ensure numbers are sent correctly
+    const { _id, ...rest } = form; // remove _id
     const updatedData = {
-      ...form,
+      ...rest,
       applicationFees: Number(form.applicationFees),
-      serviceCharge: Number(form.serviceCharge), // if you have this field
+      serviceCharge: Number(form.serviceCharge) || 0,
     };
 
     await axios.patch(
-      `${import.meta.env.VITE_API_URL}/scholarships/${editing._id}`,
+      `${import.meta.env.VITE_API_URL}/scholarships/${editing._id.toString()}`,
       updatedData
     );
 
@@ -71,6 +93,7 @@ const submitEdit = async () => {
     Swal.fire("Error", "Failed to update scholarship", "error");
   }
 };
+
 
 
   return (

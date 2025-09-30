@@ -4,7 +4,6 @@ import { AuthContext } from "../provider/AuthProvider";
 import {
   FaHome,
   FaPlusCircle,
-  FaList,
   FaUserGraduate,
   FaBars,
   FaTimes,
@@ -53,7 +52,7 @@ const DashboardLayout = () => {
         </h2>
 
         <nav className="flex flex-col gap-3">
-          {/* Common Routes (All users) */}
+          {/* Common Route */}
           <NavLink
             to="/"
             className={({ isActive }) =>
@@ -76,29 +75,34 @@ const DashboardLayout = () => {
             My Profile
           </NavLink>
 
-          <NavLink
-            to="/dashboard/my-applications"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-            My Applications
-          </NavLink>
+          {/* User-only pages */}
+          {role === "user" && (
+            <>
+              <NavLink
+                to="/dashboard/my-applications"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                  }`
+                }
+              >
+                <FaUserGraduate /> My Applications
+              </NavLink>
 
-          <NavLink
-            to="/dashboard/my-reviews"
-            className={({ isActive }) =>
-              `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                isActive ? "bg-blue-700" : "hover:bg-blue-800"
-              }`
-            }
-          >
-            <FaStar /> My Reviews
-          </NavLink>
+              <NavLink
+                to="/dashboard/my-reviews"
+                className={({ isActive }) =>
+                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                  }`
+                }
+              >
+                <FaStar /> My Reviews
+              </NavLink>
+            </>
+          )}
 
-          {/* Moderator Routes */}
+          {/* Moderator & Admin shared routes */}
           {(role === "moderator" || role === "admin") && (
             <>
               <NavLink
@@ -109,7 +113,7 @@ const DashboardLayout = () => {
                   }`
                 }
               >
-                Manage Scholarships
+                <FaUserGraduate /> Manage Scholarships
               </NavLink>
 
               <NavLink
@@ -131,14 +135,9 @@ const DashboardLayout = () => {
                   }`
                 }
               >
-                All Applications
+                <FaUserGraduate /> All Applications
               </NavLink>
-            </>
-          )}
 
-          {/* Admin Only */}
-          {role === "admin" && (
-            <>
               <NavLink
                 to="/dashboard/add-scholarship"
                 className={({ isActive }) =>
@@ -149,18 +148,21 @@ const DashboardLayout = () => {
               >
                 <FaPlusCircle /> Add Scholarship
               </NavLink>
-
-              <NavLink
-                to="/dashboard/manage-users"
-                className={({ isActive }) =>
-                  `flex items-center gap-2 px-4 py-2 rounded-lg ${
-                    isActive ? "bg-blue-700" : "hover:bg-blue-800"
-                  }`
-                }
-              >
-                <FaUsers /> Manage Users
-              </NavLink>
             </>
+          )}
+
+          {/* Admin Only */}
+          {role === "admin" && (
+            <NavLink
+              to="/dashboard/manage-users"
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-4 py-2 rounded-lg ${
+                  isActive ? "bg-blue-700" : "hover:bg-blue-800"
+                }`
+              }
+            >
+              <FaUsers /> Manage Users
+            </NavLink>
           )}
         </nav>
       </aside>

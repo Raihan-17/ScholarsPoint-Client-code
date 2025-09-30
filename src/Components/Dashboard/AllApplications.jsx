@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import Swal from "sweetalert2";
+import axiosSecure from "../../utils/axiosSecure"; // <-- use secure axios
 
 export default function AllApplications() {
   const [applications, setApplications] = useState([]);
@@ -8,13 +8,14 @@ export default function AllApplications() {
   const [feedbackTarget, setFeedbackTarget] = useState(null);
   const [feedback, setFeedback] = useState("");
 
-  // ✅ Fetch applications
+  // ✅ Fetch applications (with JWT)
   const fetchApplications = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API_URL}/applied`);
+      const res = await axiosSecure.get("/applied");
       setApplications(res.data);
     } catch (err) {
       console.error("Fetch error:", err);
+      Swal.fire("Error", "Failed to fetch applications", "error");
     }
   };
 
@@ -33,7 +34,7 @@ export default function AllApplications() {
     if (!confirm.isConfirmed) return;
 
     try {
-      await axios.delete(`${import.meta.env.VITE_API_URL}/applications/${id}`);
+      await axiosSecure.delete(`/applications/${id}`);
       Swal.fire("Canceled", "Application has been canceled", "success");
       fetchApplications();
     } catch (err) {
@@ -45,7 +46,7 @@ export default function AllApplications() {
   const submitFeedback = async () => {
     if (!feedbackTarget) return;
     try {
-      await axios.patch(`${import.meta.env.VITE_API_URL}/applications/${feedbackTarget._id}`, {
+      await axiosSecure.patch(`/applications/${feedbackTarget._id}`, {
         feedback,
       });
       Swal.fire("Success", "Feedback submitted", "success");
@@ -60,9 +61,7 @@ export default function AllApplications() {
   // ✅ Update status
   const handleStatusChange = async (id, newStatus) => {
     try {
-      await axios.patch(`${import.meta.env.VITE_API_URL}/applications/${id}`, {
-        status: newStatus,
-      });
+      await axiosSecure.patch(`/applications/${id}`, { status: newStatus });
       Swal.fire("Updated!", `Status changed to ${newStatus}`, "success");
       fetchApplications();
     } catch (err) {

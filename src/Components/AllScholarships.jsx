@@ -5,52 +5,40 @@ import { Link } from "react-router";
 
 const AllScholarships = () => {
   const [scholarships, setScholarships] = useState([]);
-  const [filtered, setFiltered] = useState([]);
   const [search, setSearch] = useState("");
-
+  
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6; // 👈 Show 6 scholarships per page
+  const [totalPages, setTotalPages] = useState(1);
+  const itemsPerPage = 6;
 
+  // Fetch scholarships with pagination
   useEffect(() => {
-const fetchScholarships = async () => {
-  try {
-    const res = await axios.get(`${import.meta.env.VITE_API_URL}/scholarships`);
-    setFiltered(res.data.scholarships || []); // ✅ ensure it's always an array
-  } catch (err) {
-    console.error(err);
-    setFiltered([]); // fallback to empty array
-  }
-};
+    const fetchScholarships = async () => {
+      try {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/scholarships`, {
+          params: {
+            page: currentPage,
+            limit: itemsPerPage,
+            search: search
+          }
+        });
+        
+        setScholarships(res.data.scholarships || []);
+        setTotalPages(Math.ceil(res.data.total / itemsPerPage));
+      } catch (err) {
+        console.error(err);
+        setScholarships([]);
+      }
+    };
 
     fetchScholarships();
-  }, []);
+  }, [currentPage, search]); // Re-fetch when page or search changes
 
-  // --- Search Function ---
+  // Handle search - reset to page 1 when searching
   const handleSearch = () => {
-    if (!search.trim()) {
-      setFiltered(scholarships);
-      setCurrentPage(1);
-      return;
-    }
-
-    const query = search.toLowerCase();
-    const results = scholarships.filter((s) =>
-      s.scholarshipName?.toLowerCase().includes(query) ||
-      s.universityName?.toLowerCase().includes(query) ||
-      s.degree?.toLowerCase().includes(query)
-    );
-
-    setFiltered(results);
     setCurrentPage(1);
   };
-
-  // --- Pagination Logic ---
-const safeFiltered = Array.isArray(filtered) ? filtered : [];
-const totalPages = Math.ceil(safeFiltered.length / itemsPerPage);
-const startIndex = (currentPage - 1) * itemsPerPage;
-const currentItems = safeFiltered.slice(startIndex, startIndex + itemsPerPage);
-
 
   return (
     <div className="py-12 max-w-6xl mx-auto px-4">
@@ -63,6 +51,7 @@ const currentItems = safeFiltered.slice(startIndex, startIndex + itemsPerPage);
           placeholder="Search by Scholarship, University, or Degree..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
+          onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
           className="border p-2 rounded w-full"
         />
         <button
@@ -73,9 +62,14 @@ const currentItems = safeFiltered.slice(startIndex, startIndex + itemsPerPage);
         </button>
       </div>
 
+      {/* Scholarships Count */}
+      <div className="mb-4 text-gray-600">
+        Showing {scholarships.length} scholarships
+      </div>
+
       {/* Scholarships Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-        {currentItems.map((scholarship) => (
+        {scholarships.map((scholarship) => (
           <div
             key={scholarship._id}
             className="bg-white shadow-md rounded-xl p-5 border hover:shadow-xl transition flex flex-col"
@@ -111,9 +105,26 @@ const currentItems = safeFiltered.slice(startIndex, startIndex + itemsPerPage);
         ))}
       </div>
 
+      {/* No Results Message */}
+      {scholarships.length === 0 && (
+        <div className="text-center py-8 text-gray-500">
+          No scholarships found. Try a different search.
+        </div>
+      )}
+
       {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center mt-8 gap-2">
+          {/* Previous Button */}
+          <button
+            onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+            disabled={currentPage === 1}
+            className="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50"
+          >
+            Previous
+          </button>
+
+          {/* Page Numbers */}
           {Array.from({ length: totalPages }, (_, i) => (
             <button
               key={i + 1}
@@ -127,6 +138,15 @@ const currentItems = safeFiltered.slice(startIndex, startIndex + itemsPerPage);
               {i + 1}
             </button>
           ))}
+
+          {/* Next Button */}
+          <button
+            onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+            disabled={currentPage === totalPages}
+            className="px-3 py-1 rounded bg-gray-200 hover:bg-gray-300 disabled:opacity-50"
+          >
+            Next
+          </button>
         </div>
       )}
     </div>

@@ -28,7 +28,8 @@ axiosSecure.interceptors.response.use(
       // Token expired or invalid
       console.warn("Token expired or invalid, redirecting to login");
       localStorage.removeItem("access-token");
-      window.location.href = "/auth/login";
+      //force reload to login page
+      window.location.href = "../Components/Login.jsx";
     }
     return Promise.reject(error);
   }

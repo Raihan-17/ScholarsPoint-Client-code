@@ -6,11 +6,17 @@ const MyProfile = () => {
   const { user } = useContext(AuthContext);
   const [userData, setUserData] = useState(null);
 
+  // console.log('User Access Token:', user.accessToken);
+
   useEffect(() => {
     if (!user?.email) return;
     const fetchUser = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_API_URL}/users/${user.email}`);
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/users/${user.email}`,{
+          headers: {
+            Authorization: `Bearer ${user.accessToken}`
+          }
+        });
         setUserData(res.data);
       } catch (err) {
         console.error("Failed to fetch user:", err);

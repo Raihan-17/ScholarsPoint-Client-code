@@ -6,6 +6,8 @@ import Swal from "sweetalert2";
 const MyReviews = () => {
   const { user } = useContext(AuthContext);
   const [reviews, setReviews] = useState([]);
+  console.log('User Access Token:', user.accessToken);
+
   const fetchReviews = async () => {
     if (!user?.email) return;
     try {
