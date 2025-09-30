@@ -12,7 +12,7 @@ const MyApplications = () => {
     if (!user?.email) return;
     setLoading(true);
     try {
-      // ✅ fixed API endpoint
+      //   API endpoint
       const res = await axios.get(
         `${import.meta.env.VITE_API_URL}/my-applications/${user.email}`
       );
@@ -42,7 +42,7 @@ const MyApplications = () => {
     if (!confirmed.isConfirmed) return;
 
     try {
-      // ✅ updated API
+      // update API
       await axios.delete(
         `${import.meta.env.VITE_API_URL}/applications/${app._id}`
       );
@@ -100,7 +100,7 @@ const MyApplications = () => {
     if (!formValues) return;
 
     try {
-      // ✅ changed to PATCH + correct API
+      // changed to PATCH + correct API
       await axios.patch(
         `${import.meta.env.VITE_API_URL}/applications/${app._id}`,
         formValues
@@ -134,7 +134,7 @@ const MyApplications = () => {
       universityName: app.universityName,
       reviewerName: user.displayName || user.email,
       reviewerImage: user.photoURL || null,
-      reviewerEmail: user.email, // ✅ consistent
+      reviewerEmail: user.email, // consistent
       rating: value.rating,
       comment: value.comment,
     };

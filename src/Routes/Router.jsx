@@ -65,12 +65,12 @@ const Router = createBrowserRouter([
     children: [
       { index: true, element: <DashboardHome /> },
       
-      // ✅ User Routes (All authenticated users)
+      //User Routes (All authenticated users)
       { path: "myprofile", element: <MyProfile /> },
       { path: "my-applications", element: <MyApplications /> },
       { path: "my-reviews", element: <MyReviews /> },
       
-      // ✅ Moderator Routes (Moderator + Admin)
+      //Moderator Routes (Moderator + Admin)
       { 
         path: "manage-scholarships", 
         element: (
@@ -104,7 +104,7 @@ const Router = createBrowserRouter([
         ) 
       },
       
-      // ✅ Admin Only Routes
+      // Admin Only Routes
       { 
         path: "manage-users", 
         element: (

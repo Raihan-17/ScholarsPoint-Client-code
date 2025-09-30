@@ -18,7 +18,7 @@ const DashboardLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [role, setRole] = useState("user"); // default role
 
-  // ✅ Fetch role from backend
+  // Fetch role from backend
   useEffect(() => {
     if (user?.email) {
       axios

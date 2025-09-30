@@ -26,10 +26,10 @@ const Login = () => {
       const result = await signInWithPopup(auth, provider);
       const loggedUser = result.user;
 
-      // ✅ Save in context
+      //  Save in context
       setUser(loggedUser);
 
-      // ✅ Send user info to backend
+      //  Send user info to backend
       await axios.post(`${import.meta.env.VITE_API_URL}/users`, {
         name: loggedUser.displayName,
         email: loggedUser.email,

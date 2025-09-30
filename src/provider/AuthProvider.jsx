@@ -18,7 +18,7 @@ const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [userRole, setUserRole] = useState("user");
 
-  // ✅ Create user with automatic role assignment
+  //  Create user with automatic role assignment
   const createUser = async (email, password, userData) => {
     setLoading(true);
     try {
@@ -53,24 +53,24 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  // ✅ Sign in user
+  // Sign in user
   const signIn = (email, password) => {
     setLoading(true);
     return signInWithEmailAndPassword(auth, email, password);
   };
 
-  // ✅ Logout user
+  // Logout user
   const logOut = () => {
     localStorage.removeItem("access-token");
     return signOut(auth);
   };
 
-  // ✅ Update user profile
+  // Update user profile
   const updateUser = (updatedData) => {
     return updateProfile(auth.currentUser, updatedData);
   };
 
-  // ✅ Fetch user role from backend
+  // Fetch user role from backend
   const fetchUserRole = async (email) => {
     try {
       const response = await axios.get(`${import.meta.env.VITE_API_URL}/users/${email}`);
@@ -81,7 +81,7 @@ const AuthProvider = ({ children }) => {
     }
   };
 
-  // ✅ Main authentication state listener
+  // Main authentication state listener
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setLoading(true);
@@ -112,7 +112,7 @@ const AuthProvider = ({ children }) => {
           const role = await fetchUserRole(currentUser.email);
           setUserRole(role);
           
-          console.log("✅ User authenticated:", currentUser.email, "Role:", role);
+          console.log(" User authenticated:", currentUser.email, "Role:", role);
         } catch (error) {
           console.error("Auth setup error:", error);
           localStorage.removeItem("access-token");

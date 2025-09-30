@@ -4,7 +4,7 @@ const axiosSecure = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
 });
 
-// ✅ Request interceptor to attach JWT token
+// Request interceptor to attach JWT token
 axiosSecure.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("access-token");
@@ -20,7 +20,7 @@ axiosSecure.interceptors.request.use(
   }
 );
 
-// ✅ Response interceptor to handle token expiration
+// Response interceptor to handle token expiration
 axiosSecure.interceptors.response.use(
   (response) => response,
   async (error) => {

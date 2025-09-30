@@ -44,17 +44,17 @@ const Register = () => {
     } else setPasswordError("");
 
     try {
-      // ✅ Create Firebase User
+      //  Create Firebase User
       const result = await createUser(email, password);
       const user = result.user;
 
-      // ✅ Update Firebase Profile
+      //  Update Firebase Profile
       await updateUser({ displayName: name, photoURL: photoUrl });
 
-      // ✅ Set React Context
+      //  Set React Context
      setUser({ ...user, displayName: name, photoURL: photoUrl });
 
-      // ✅ Save to Backend with default role = "user"
+      //  Save to Backend with default role = "user"
       await axios.post(`${import.meta.env.VITE_API_URL}/users`, {
         name,
         email,

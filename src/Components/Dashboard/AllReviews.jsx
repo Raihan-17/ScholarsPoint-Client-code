@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 const AllReviews = () => {
   const [reviews, setReviews] = useState([]);
 
-  // ✅ Fetch all reviews
+  //  Fetch all reviews
   const fetchReviews = async () => {
     try {
       const res = await axios.get(`${import.meta.env.VITE_API_URL}/reviews`);
@@ -19,7 +19,7 @@ const AllReviews = () => {
     fetchReviews();
   }, []);
 
-  // ✅ Delete review
+  //  Delete review
   const handleDelete = async (id) => {
     const confirm = await Swal.fire({
       title: "Delete this review?",

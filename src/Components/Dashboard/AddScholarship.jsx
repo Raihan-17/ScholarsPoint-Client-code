@@ -15,7 +15,7 @@ const AddScholarship = () => {
     try {
       setLoading(true);
 
-      // ✅ 1. Upload image to imgbb
+      //   Upload image to imgbb
       const formData = new FormData();
       formData.append("image", data.image[0]);
       const imgRes = await axios.post(
@@ -24,7 +24,7 @@ const AddScholarship = () => {
       );
       const imageUrl = imgRes.data.data.display_url;
 
-      // ✅ 2. Build scholarship object
+      // Build scholarship object
       const scholarshipData = {
         scholarshipName: data.scholarshipName,
         universityName: data.universityName,
@@ -43,7 +43,7 @@ const AddScholarship = () => {
         postedBy: user?.email || "anonymous",
       };
 
-      // ✅ 3. Send to backend
+      //  Send to backend
       const res = await axios.post(
         `${import.meta.env.VITE_API_URL}/scholarships`,
         scholarshipData

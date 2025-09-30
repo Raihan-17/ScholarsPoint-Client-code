@@ -8,12 +8,11 @@ const ManageScholarships = () => {
   const [editing, setEditing] = useState(null); // scholarship being edited
   const [form, setForm] = useState({});
 
-  // ✅ Fetch all scholarships
+  // Fetch all scholarships
 const fetchScholarships = async () => {
   try {
     const res = await axios.get(`${import.meta.env.VITE_API_URL}/scholarships?limit=0`); 
-    // pass limit=0 to fetch all without pagination
-    setScholarships(res.data.scholarships); // ✅ fix: use res.data.scholarships
+    setScholarships(res.data.scholarships); 
   } catch (err) {
     console.error(err);
   }
@@ -24,7 +23,7 @@ const fetchScholarships = async () => {
     fetchScholarships();
   }, []);
 
-  // ✅ Handle delete
+  //  Handle delete
   const handleDelete = async (id) => {
     const confirm = await Swal.fire({
       title: "Delete Scholarship?",
@@ -42,35 +41,14 @@ const fetchScholarships = async () => {
     }
   };
 
-  // ✅ Handle edit open modal
+  //  Handle edit open modal
   const handleEdit = (sch) => {
     setEditing(sch);
     setForm({ ...sch });
   };
 
-// ✅ Handle edit submit
-// const submitEdit = async () => {
-//   try {
-//     // Ensure numbers are sent correctly
-//     const updatedData = {
-//       ...form,
-//       applicationFees: Number(form.applicationFees),
-//       serviceCharge: Number(form.serviceCharge), // if you have this field
-//     };
+// Handle edit submit
 
-//     await axios.patch(
-//       `${import.meta.env.VITE_API_URL}/scholarships/${editing._id}`,
-//       updatedData
-//     );
-
-//     Swal.fire("Updated!", "Scholarship updated successfully.", "success");
-//     setEditing(null);
-//     fetchScholarships();
-//   } catch (err) {
-//     console.error("Update error:", err.response?.data || err.message);
-//     Swal.fire("Error", "Failed to update scholarship", "error");
-//   }
-// };
 const submitEdit = async () => {
   try {
     const { _id, ...rest } = form; // remove _id
@@ -160,7 +138,7 @@ const submitEdit = async () => {
         </div>
       )}
 
-      {/* ✅ Edit Modal */}
+      {/* Edit Modal */}
       {editing && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
           <div className="bg-white p-6 rounded w-96">

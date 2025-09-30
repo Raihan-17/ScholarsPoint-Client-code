@@ -11,7 +11,7 @@ const AdminAnalytics = () => {
   const [scholarshipStats, setScholarshipStats] = useState([]);
   const [applicationStats, setApplicationStats] = useState([]);
 
-  // ✅ Fetch scholarships grouped by degree
+  // Fetch scholarships grouped by degree
   const fetchScholarships = async () => {
     try {
       const res = await axiosSecure.get(`/scholarships?limit=0`);
@@ -35,7 +35,7 @@ const AdminAnalytics = () => {
     }
   };
 
-  // ✅ Fetch applications grouped by status
+  //  Fetch applications grouped by status
   const fetchApplications = async () => {
     try {
       const res = await axiosSecure.get(`/applications`);

@@ -7,9 +7,9 @@ export default function AllApplications() {
   const [selected, setSelected] = useState(null); // details modal
   const [feedbackTarget, setFeedbackTarget] = useState(null);
   const [feedback, setFeedback] = useState("");
-  const [sortOption, setSortOption] = useState("latest"); // ✅ sorting state
+  const [sortOption, setSortOption] = useState("latest"); 
 
-  // ✅ Fetch applications (with JWT)
+  //  Fetch applications (with JWT)
   const fetchApplications = async () => {
     try {
       const res = await axiosSecure.get("/applied");
@@ -24,7 +24,7 @@ export default function AllApplications() {
     fetchApplications();
   }, []);
 
-  // ✅ Sorting logic
+  //  Sorting logic
   const sortedApplications = [...applications].sort((a, b) => {
     if (sortOption === "latest") {
       return new Date(b.appliedAt) - new Date(a.appliedAt); // latest applied first
@@ -41,7 +41,7 @@ export default function AllApplications() {
     return 0;
   });
 
-  // ✅ Cancel application
+  //  Cancel application
   const handleCancel = async (id) => {
     const confirm = await Swal.fire({
       title: "Cancel Application?",
@@ -60,7 +60,7 @@ export default function AllApplications() {
     }
   };
 
-  // ✅ Submit feedback
+  //  Submit feedback
   const submitFeedback = async () => {
     if (!feedbackTarget) return;
     try {
@@ -76,7 +76,7 @@ export default function AllApplications() {
     }
   };
 
-  // ✅ Update status
+  //  Update status
   const handleStatusChange = async (id, newStatus) => {
     try {
       await axiosSecure.patch(`/applications/${id}`, { status: newStatus });
@@ -91,7 +91,7 @@ export default function AllApplications() {
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-4 text-center">All Applied Scholarships</h1>
 
-      {/* ✅ Sorting Dropdown */}
+      {/*  Sorting Dropdown */}
       <div className="flex justify-center mb-6">
         <select
           value={sortOption}
