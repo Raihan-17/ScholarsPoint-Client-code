@@ -136,7 +136,7 @@ const DashboardLayout = () => {
                   }`
                 }
               >
-                <FaUserGraduate /> All Applications
+                <FaUserGraduate /> All Applied Applications
               </NavLink>
 
               <NavLink

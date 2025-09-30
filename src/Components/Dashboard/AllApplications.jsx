@@ -7,6 +7,7 @@ export default function AllApplications() {
   const [selected, setSelected] = useState(null); // details modal
   const [feedbackTarget, setFeedbackTarget] = useState(null);
   const [feedback, setFeedback] = useState("");
+  const [sortOption, setSortOption] = useState("latest"); // ✅ sorting state
 
   // ✅ Fetch applications (with JWT)
   const fetchApplications = async () => {
@@ -22,6 +23,23 @@ export default function AllApplications() {
   useEffect(() => {
     fetchApplications();
   }, []);
+
+  // ✅ Sorting logic
+  const sortedApplications = [...applications].sort((a, b) => {
+    if (sortOption === "latest") {
+      return new Date(b.appliedAt) - new Date(a.appliedAt); // latest applied first
+    }
+    if (sortOption === "oldest") {
+      return new Date(a.appliedAt) - new Date(b.appliedAt); // oldest applied first
+    }
+    if (sortOption === "deadlineSoon") {
+      return new Date(a.deadline) - new Date(b.deadline); // earliest deadline first
+    }
+    if (sortOption === "deadlineLate") {
+      return new Date(b.deadline) - new Date(a.deadline); // latest deadline first
+    }
+    return 0;
+  });
 
   // ✅ Cancel application
   const handleCancel = async (id) => {
@@ -71,7 +89,21 @@ export default function AllApplications() {
 
   return (
     <div className="p-6">
-      <h1 className="text-2xl font-bold mb-4">All Applied Scholarships</h1>
+      <h1 className="text-2xl font-bold mb-4 text-center">All Applied Scholarships</h1>
+
+      {/* ✅ Sorting Dropdown */}
+      <div className="flex justify-center mb-6">
+        <select
+          value={sortOption}
+          onChange={(e) => setSortOption(e.target.value)}
+          className="border rounded px-4 py-2 shadow-sm"
+        >
+          <option value="latest">Applied Date: Latest First</option>
+          <option value="oldest">Applied Date: Oldest First</option>
+          <option value="deadlineSoon">Deadline: Soonest First</option>
+          <option value="deadlineLate">Deadline: Latest First</option>
+        </select>
+      </div>
 
       <div className="overflow-x-auto">
         <table className="table w-full border">
@@ -82,11 +114,12 @@ export default function AllApplications() {
               <th>Applicant</th>
               <th>Status</th>
               <th>Applied At</th>
+              <th>Deadline</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody>
-            {applications.map((app) => (
+            {sortedApplications.map((app) => (
               <tr key={app._id}>
                 <td>{app.scholarshipName}</td>
                 <td>{app.universityName}</td>
@@ -94,7 +127,9 @@ export default function AllApplications() {
                 <td>
                   <select
                     value={app.status}
-                    onChange={(e) => handleStatusChange(app._id, e.target.value)}
+                    onChange={(e) =>
+                      handleStatusChange(app._id, e.target.value)
+                    }
                     className="border px-2 py-1 rounded"
                   >
                     <option value="pending">Pending</option>
@@ -104,6 +139,11 @@ export default function AllApplications() {
                   </select>
                 </td>
                 <td>{new Date(app.appliedAt).toLocaleDateString()}</td>
+                <td>
+                  {app.deadline
+                    ? new Date(app.deadline).toLocaleDateString()
+                    : "N/A"}
+                </td>
                 <td className="flex gap-2">
                   <button
                     className="px-2 py-1 bg-indigo-500 text-white rounded"
