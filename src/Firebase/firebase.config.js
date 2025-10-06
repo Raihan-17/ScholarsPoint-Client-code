@@ -1,16 +1,14 @@
 import { initializeApp } from "firebase/app";
 
-
-// Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyD4KtkSXSyHd7NMhQgG9WruFPdcWfC0onE",
-  authDomain: "scholarshub-hub.firebaseapp.com",
-  projectId: "scholarshub-hub",
-  storageBucket: "scholarshub-hub.firebasestorage.app",
-  messagingSenderId: "652008453299",
-  appId: "1:652008453299:web:a057e3d2a4f733955d6cc6"
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-
 const app = initializeApp(firebaseConfig);
+
 export default app;

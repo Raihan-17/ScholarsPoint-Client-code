@@ -11,7 +11,9 @@ const TopScholarships = () => {
     const fetchTopScholarships = async () => {
       try {
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/top-scholarships`);
-        setScholarships(res.data);
+        // setScholarships(res.data);
+        setScholarships(Array.isArray(res.data) ? res.data : res.data.scholarships || []);
+
       } catch (error) {
         console.error("Error fetching top scholarships:", error);
       }
